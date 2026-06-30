@@ -1,0 +1,1 @@
+// TODO — frontend/src/components/chat/ChatWindow.tsx

@@ -1,0 +1,6 @@
+# Local tooling / MCP config (not part of the project)
+.mcp.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
