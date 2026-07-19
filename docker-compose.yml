@@ -1,1 +1,45 @@
-# TODO
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: memory-agent-backend
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - QWEN_API_KEY=${QWEN_API_KEY}
+      - QWEN_API_BASE_URL=${QWEN_API_BASE_URL}
+      - QWEN_MODEL=${QWEN_MODEL}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      - MEMORY_DECAY_THRESHOLD=${MEMORY_DECAY_THRESHOLD:-0.20}
+      - MEMORY_DECAY_RATE=${MEMORY_DECAY_RATE:-0.9}
+      - MEMORY_DECAY_DAYS=${MEMORY_DECAY_DAYS:-7}
+      - MEMORY_MAX_EPISODES_CONTEXT=${MEMORY_MAX_EPISODES_CONTEXT:-10}
+      - MEMORY_PATTERN_CONFIDENCE_MIN=${MEMORY_PATTERN_CONFIDENCE_MIN:-0.80}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: memory-agent-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://backend:3001
+    depends_on:
+      backend:
+        condition: service_healthy

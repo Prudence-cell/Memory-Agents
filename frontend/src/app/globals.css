@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:       #09090B;
+    --surface:  #111113;
+    --surface2: #18181B;
+    --border:   #27272A;
+    --border2:  #3F3F46;
+    --text:     #FAFAFA;
+    --muted:    #71717A;
+    --dim:      #3F3F46;
+    --indigo:   #6366F1;
+    --indigo-l: #818CF8;
+    --cyan:     #22D3EE;
+    --green:    #4ADE80;
+    --amber:    #FBBF24;
+    --rose:     #F43F5E;
+    --glow:     0 0 20px rgba(99,102,241,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar fine */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+}
+
+/* Animations thinking */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+@keyframes fill-bar {
+  from { width: 0%; }
+  to   { width: var(--target-w, 80%); }
+}
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+@keyframes rise {
+  from { height: 0; }
+  to   { height: var(--target-h); }
+}
+
+.pulse-dot { animation: pulse-dot 1.2s infinite; }
+.blink      { animation: blink 0.8s infinite; }

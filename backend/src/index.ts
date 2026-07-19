@@ -10,6 +10,7 @@
  * rather than crashing.
  */
 
+import cors from 'cors';
 import express, { type Express } from 'express';
 import { getConfig, missingSecrets } from './config/index.js';
 import { initSupabaseClient } from './db/client.js';
@@ -24,7 +25,6 @@ import { childLogger } from './utils/logger.js';
 import type { AppConfig } from './types/index.js';
 
 const log = childLogger('bootstrap');
-
 async function bootstrap(): Promise<void> {
   // 1. Config (never throws on missing secrets — only on malformed values).
   let config: AppConfig;
@@ -46,7 +46,7 @@ async function bootstrap(): Promise<void> {
 
   const app: Express = express();
   app.use(express.json({ limit: '1mb' }));
-
+  app.use(cors({ origin: 'http://localhost:3000' })); // ← ajoute cette ligne
   // 2. Real routes — only when fully configured.
   if (!degraded) {
     try {
